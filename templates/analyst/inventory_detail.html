@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ item.description }}{% endblock %}
+{% block content %}
+<section class="page-header">
+  <a href="/analyst/inventory" class="back-link">← Inventory</a>
+  <h1>{{ item.description }}</h1>
+</section>
+
+{% if request.query_params.get('registered') %}
+<div class="alert alert-success">Asset registered in SAP via RPA. Asset ID: {{ item.sap_asset_id }}</div>
+{% endif %}
+
+<div class="detail-grid">
+  <section class="panel">
+    <h2>Asset details</h2>
+    <dl class="field-list">
+      <dt>Purchase date</dt><dd>{{ item.purchase_date }}</dd>
+      <dt>Cost</dt><dd>{{ item.cost }} {{ item.currency }}</dd>
+      <dt>Useful life</dt><dd>{{ item.useful_life_months }} months</dd>
+      <dt>Estimated monthly amortization</dt><dd>{{ monthly_amortization }} {{ item.currency }}</dd>
+      <dt>Method</dt><dd>{{ item.amortization_method }}</dd>
+      <dt>Status</dt><dd>{{ item.status }}</dd>
+      {% if item.sap_asset_id %}
+      <dt>SAP asset ID</dt><dd>{{ item.sap_asset_id }}</dd>
+      {% endif %}
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2>Amortization & SAP registration</h2>
+    <form method="post" action="/analyst/inventory/{{ item.id }}/register-sap" class="form-stack">
+      <label>Useful life (months) <input type="number" name="useful_life_months" value="{{ item.useful_life_months }}" required></label>
+      <label>Amortization method
+        <select name="amortization_method">
+          <option value="Straight-line" {% if item.amortization_method == 'Straight-line' %}selected{% endif %}>Straight-line</option>
+          <option value="Declining balance" {% if item.amortization_method == 'Declining balance' %}selected{% endif %}>Declining balance</option>
+        </select>
+      </label>
+      <p class="muted">Monthly charge preview: <strong>{{ monthly_amortization }} {{ item.currency }}</strong></p>
+      {% if item.status != 'registered_in_sap' %}
+      <button type="submit" class="btn btn-primary">Register in SAP via RPA</button>
+      {% endif %}
+    </form>
+  </section>
+</div>
+{% endblock %}

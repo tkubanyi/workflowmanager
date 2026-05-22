@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Contract {{ contract.file_name }}{% endblock %}
+{% block content %}
+<section class="page-header">
+  <a href="/analyst/contracts" class="back-link">← REM contracts</a>
+  <h1>{{ contract.file_name }}</h1>
+</section>
+
+{% if request.query_params.get('rpa') == 'queued' %}
+<div class="alert alert-success">REM booking RPA job queued on your desktop SAP session.</div>
+{% endif %}
+
+<div class="detail-grid">
+  <section class="panel">
+    <h2>Extracted contract data</h2>
+    <dl class="field-list">
+      <dt>Lessee</dt><dd>{{ contract.lessee }}</dd>
+      <dt>Lessor</dt><dd>{{ contract.lessor }}</dd>
+      <dt>Start</dt><dd>{{ contract.start_date }}</dd>
+      <dt>End</dt><dd>{{ contract.end_date }}</dd>
+      <dt>REM type</dt><dd>{{ contract.rem_type }}</dd>
+      <dt>Monthly payment</dt><dd>{{ contract.monthly_payment }} {{ contract.currency }}</dd>
+    </dl>
+    {% if contract.extracted_fields %}
+    <pre class="json-block">{{ contract.extracted_fields | tojson(indent=2) }}</pre>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Book in SAP via RPA</h2>
+    <form method="post" action="/analyst/contracts/{{ contract.id }}/approve-rpa" class="form-stack">
+      <label>Lessee <input type="text" name="lessee" value="{{ contract.lessee }}" required></label>
+      <label>Lessor <input type="text" name="lessor" value="{{ contract.lessor }}" required></label>
+      <label>Monthly payment <input type="number" step="0.01" name="monthly_payment" value="{{ contract.monthly_payment }}" required></label>
+      <label>REM type <input type="text" name="rem_type" value="{{ contract.rem_type }}" required></label>
+      <button type="submit" class="btn btn-primary">Approve &amp; book via RPA</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

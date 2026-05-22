@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Invoice processing{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h1>Invoice processing</h1>
+  <p class="subtitle">Review AI-extracted invoice data from the shared mailbox, then approve desktop RPA to post into SAP on your machine.</p>
+</section>
+
+<div class="rpa-banner">
+  <strong>Desktop RPA mode:</strong> No SAP API integration — the bot drives your local SAP GUI session after you approve each record.
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>File</th>
+        <th>Format</th>
+        <th>Vendor</th>
+        <th>Invoice #</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for inv in invoices %}
+      <tr>
+        <td>{{ inv.file_name }}</td>
+        <td><span class="tag">{{ inv.format }}</span></td>
+        <td>{{ inv.vendor }}</td>
+        <td>{{ inv.invoice_number }}</td>
+        <td>{{ "%.2f"|format(inv.amount) }} {{ inv.currency }}</td>
+        <td><span class="status status-{{ inv.status }}">{{ inv.status | replace('_', ' ') }}</span></td>
+        <td><a href="/analyst/invoices/{{ inv.id }}" class="btn btn-sm">Review</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

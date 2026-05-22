@@ -1,0 +1,1 @@
+"""Finance automation portal — prototype."""

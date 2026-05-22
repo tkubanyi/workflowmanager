@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h1>Dashboard</h1>
+  <p class="subtitle">
+    {% if user.portal.value == 'client' %}
+    Client view — track processing status across finance automation workflows.
+    {% else %}
+    PwC operations — manage extraction, analyst review, and SAP desktop RPA execution.
+    {% endif %}
+  </p>
+</section>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-label">Invoices pending review</span>
+    <span class="stat-value">{{ stats.invoices_pending }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">REM contracts pending</span>
+    <span class="stat-value">{{ stats.contracts_pending }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Payment batches ready</span>
+    <span class="stat-value">{{ stats.payments_ready }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Inventory pending registration</span>
+    <span class="stat-value">{{ stats.inventory_pending }}</span>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>Automation workflows</h2>
+  <div class="workflow-overview">
+    {% for wf_type, label in workflow_labels.items() %}
+    <div class="workflow-tile">
+      <h3>{{ label }}</h3>
+      <p class="muted">Mailbox extraction → validation → {% if user.portal.value == 'pwc' %}analyst review → desktop RPA → SAP{% else %}status tracking{% endif %}</p>
+      {% if user.role.value == 'admin' and user.portal.value == 'pwc' %}
+      <a href="/admin/workflows" class="btn btn-sm">Configure</a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if user.portal.value == 'pwc' and user.role.value in ['analyst', 'admin'] %}
+<section class="panel">
+  <h2>Quick actions</h2>
+  <div class="action-grid">
+    <a href="/analyst/invoices" class="action-card">
+      <strong>Review invoices</strong>
+      <span>Approve extracted data and trigger SAP RPA on your workstation</span>
+    </a>
+    <a href="/analyst/contracts" class="action-card">
+      <strong>REM contracts</strong>
+      <span>Review lease terms and book via RPA</span>
+    </a>
+    <a href="/analyst/payments" class="action-card">
+      <strong>Payment batches</strong>
+      <span>Upload approved batches to SAP</span>
+    </a>
+    <a href="/analyst/inventory" class="action-card">
+      <strong>Inventory & amortization</strong>
+      <span>Register assets and set depreciation schedule</span>
+    </a>
+  </div>
+</section>
+{% elif user.portal.value == 'client' %}
+<section class="panel panel-info">
+  <h2>Client interface</h2>
+  <p>As a client user you can monitor workflow progress and submission status. Operational processing (invoice approval, RPA, SAP entry) is performed by PwC analysts in the PwC interface.</p>
+  <p class="muted">Sign in with the <strong>PwC interface</strong> using analyst credentials to access processing modules.</p>
+</section>
+{% endif %}
+
+{% if user.role.value == 'admin' and user.portal.value == 'pwc' %}
+<section class="panel">
+  <h2>Administration</h2>
+  <p>{{ stats.workflows }} workflow definitions configured. Recent RPA jobs: {{ stats.rpa_jobs }}.</p>
+  <a href="/admin/workflows" class="btn btn-primary">Open workflow designer</a>
+</section>
+{% endif %}
+{% endblock %}

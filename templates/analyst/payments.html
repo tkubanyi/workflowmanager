@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Payment batches{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h1>Payment batch uploads</h1>
+  <p class="subtitle">Create and upload payment batch files into SAP for processing.</p>
+</section>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Batch</th>
+        <th>Lines</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for pay in payments %}
+      <tr>
+        <td><strong>{{ pay.batch_name }}</strong></td>
+        <td>{{ pay.line_count }}</td>
+        <td>{{ "%.2f"|format(pay.total_amount) }} {{ pay.currency }}</td>
+        <td><span class="status status-{{ pay.status }}">{{ pay.status | replace('_', ' ') }}</span></td>
+        <td><a href="/analyst/payments/{{ pay.id }}" class="btn btn-sm">Open</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

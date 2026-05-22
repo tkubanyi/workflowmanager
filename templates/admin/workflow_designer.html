@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Workflow designer — {{ workflow.name }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/drawflow@0.0.60/dist/drawflow.min.css">
+<link rel="stylesheet" href="/static/css/workflow-designer.css">
+{% endblock %}
+{% block content %}
+<section class="page-header designer-header">
+  <div>
+    <a href="/admin/workflows" class="back-link">← Workflows</a>
+    <h1>{{ workflow.name }}</h1>
+    <p class="subtitle">{{ workflow.description }}</p>
+  </div>
+  <div class="designer-actions">
+    <button type="button" id="btn-add-process" class="btn">+ Process step</button>
+    <button type="button" id="btn-add-decision" class="btn">+ Decision</button>
+    <button type="button" id="btn-save" class="btn btn-primary">Save workflow</button>
+  </div>
+</section>
+
+<div class="designer-layout">
+  <aside class="palette">
+    <h3>Node palette</h3>
+    <p class="muted small">Drag nodes onto the canvas or use buttons above. Connect outputs to inputs.</p>
+    <ul class="palette-list">
+      <li><span class="swatch start"></span> Start / trigger</li>
+      <li><span class="swatch process"></span> Extraction / transform</li>
+      <li><span class="swatch review"></span> Analyst review</li>
+      <li><span class="swatch rpa"></span> Desktop RPA → SAP</li>
+      <li><span class="swatch decision"></span> Decision branch</li>
+    </ul>
+    <div id="save-status" class="save-status"></div>
+  </aside>
+  <div id="drawflow" class="drawflow-canvas"></div>
+</div>
+
+<script>
+  window.WORKFLOW_ID = "{{ workflow.id }}";
+  window.WORKFLOW_DIAGRAM = {{ workflow.diagram | tojson }};
+</script>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/drawflow@0.0.60/dist/drawflow.min.js"></script>
+<script src="/static/js/workflow-designer.js"></script>
+{% endblock %}

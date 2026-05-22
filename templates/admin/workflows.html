@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Workflow configuration{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h1>Workflow configuration</h1>
+  <p class="subtitle">Define and visualize end-to-end pipelines in a Visio-style diagram editor.</p>
+</section>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Workflow</th>
+        <th>Type</th>
+        <th>Description</th>
+        <th>Updated</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for wf in workflows %}
+      <tr>
+        <td><strong>{{ wf.name }}</strong></td>
+        <td><span class="tag">{{ workflow_labels[wf.workflow_type] if wf.workflow_type in workflow_labels else wf.workflow_type }}</span></td>
+        <td class="muted">{{ wf.description }}</td>
+        <td>{{ wf.updated_at[:10] if wf.updated_at else '—' }}</td>
+        <td><a href="/admin/workflows/{{ wf.id }}/designer" class="btn btn-sm btn-primary">Open designer</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

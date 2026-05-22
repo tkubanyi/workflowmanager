@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Register inventory{% endblock %}
+{% block content %}
+<section class="page-header">
+  <a href="/analyst/inventory" class="back-link">← Inventory</a>
+  <h1>Register procured inventory</h1>
+</section>
+
+<section class="panel">
+  <form method="post" action="/analyst/inventory/new" class="form-stack max-width">
+    <label>Description <input type="text" name="description" required></label>
+    <label>Purchase date <input type="date" name="purchase_date" required></label>
+    <label>Cost <input type="number" step="0.01" name="cost" required></label>
+    <label>Currency
+      <select name="currency">
+        <option value="EUR">EUR</option>
+        <option value="USD">USD</option>
+        <option value="GBP">GBP</option>
+      </select>
+    </label>
+    <label>Useful life (months) <input type="number" name="useful_life_months" value="60" required></label>
+    <label>Amortization method
+      <select name="amortization_method">
+        <option value="Straight-line">Straight-line</option>
+        <option value="Declining balance">Declining balance</option>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary">Create record</button>
+  </form>
+</section>
+{% endblock %}

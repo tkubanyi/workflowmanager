@@ -1,0 +1,78 @@
+.designer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.designer-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.designer-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+  min-height: 520px;
+}
+@media (max-width: 768px) {
+  .designer-layout { grid-template-columns: 1fr; }
+}
+
+.palette {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.palette h3 { margin-top: 0; font-size: 0.95rem; }
+.palette-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+.palette-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  padding: 0.35rem 0;
+}
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.swatch.start { background: #24a148; }
+.swatch.process { background: #4589ff; }
+.swatch.review { background: #f1c21b; }
+.swatch.rpa { background: var(--pwc-orange); }
+.swatch.decision { background: #8a3ffc; }
+
+.drawflow-canvas {
+  height: 520px;
+  background: #fafbfc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.drawflow .drawflow-node .node-start,
+.drawflow .drawflow-node.start { background: #defbe6; border-color: #24a148; }
+.drawflow .drawflow-node .node-process,
+.drawflow .drawflow-node.process { background: #edf5ff; border-color: #4589ff; }
+.drawflow .drawflow-node .node-review,
+.drawflow .drawflow-node.review { background: #fff8e6; border-color: #f1c21b; }
+.drawflow .drawflow-node .node-rpa,
+.drawflow .drawflow-node.rpa { background: #fff0e8; border-color: var(--pwc-orange); }
+.drawflow .drawflow-node .node-decision,
+.drawflow .drawflow-node.decision { background: #f6f2ff; border-color: #8a3ffc; }
+
+.drawflow .drawflow-node > div {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 2px solid;
+  font-size: 0.85rem;
+  min-width: 120px;
+  text-align: center;
+}
+
+.save-status { margin-top: 1rem; font-size: 0.8rem; color: var(--success); }

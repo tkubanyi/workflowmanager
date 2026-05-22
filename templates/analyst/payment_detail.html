@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ payment.batch_name }}{% endblock %}
+{% block content %}
+<section class="page-header">
+  <a href="/analyst/payments" class="back-link">← Payment batches</a>
+  <h1>{{ payment.batch_name }}</h1>
+</section>
+
+{% if request.query_params.get('uploaded') %}
+<div class="alert alert-success">Batch uploaded to SAP. Reference: {{ payment.sap_upload_id }}</div>
+{% endif %}
+
+<section class="panel">
+  <dl class="field-list">
+    <dt>Line count</dt><dd>{{ payment.line_count }}</dd>
+    <dt>Total amount</dt><dd>{{ payment.total_amount }} {{ payment.currency }}</dd>
+    <dt>Status</dt><dd>{{ payment.status }}</dd>
+    {% if payment.sap_upload_id %}
+    <dt>SAP upload ID</dt><dd>{{ payment.sap_upload_id }}</dd>
+    {% endif %}
+  </dl>
+
+  {% if payment.status == 'ready_for_upload' %}
+  <form method="post" action="/analyst/payments/{{ payment.id }}/upload-sap">
+    <p class="muted">RPA will upload the batch file through the SAP payment program on your desktop.</p>
+    <button type="submit" class="btn btn-primary">Upload batch to SAP via RPA</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}
